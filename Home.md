@@ -16,3 +16,18 @@ Host *
 Ssh-copy-id  ~/.ssh/pubkey  name@targetip 
 ssh-copy-id 将key写到远程机器的 ~/ .ssh/authorized_key.文件中
 每次执行都会累加一条授权记录
+
+
+3)Docker 开放2375端口，提供给外部访问
+ExecStart=/usr/bin/dockerd -H tcp://0.0.0.0:2375 -H unix://var/run/docker.sock \
+这样配置之后docker的daemon.json就不需要配置两个参数
+
+
+4)当在daemon.json配置
+"hosts":[
+    "unix:///var/run/docker.sock",
+    "tcp://0.0.0.0:2375"
+  ]
+之后需要把docker-service文件中的 -H fd://删除
+
+systemctl daemon-reload 注意重新加载后台配置文件的变更
